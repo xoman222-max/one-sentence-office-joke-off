@@ -8,6 +8,9 @@ import { join } from "node:path";
 const JOKE =
   "My boss called a 15-minute standup to fix our meetings running long, and 47 minutes later we left with a follow-up meeting to schedule the meeting about the meeting.";
 
+// Guard: a one-sentence entry must fit the 1-199 character limit.
+if (JOKE.length < 1 || JOKE.length > 199) throw new Error(`entry must be 1-199 chars, got ${JOKE.length}`);
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "./out";
 mkdirSync(outDir, { recursive: true });
 const target = join(outDir, "entry.txt");
